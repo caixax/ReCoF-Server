@@ -1,5 +1,7 @@
 # ReCoF Server
 
+[![Discord](https://img.shields.io/badge/Discord-join%20the%20server-5865F2?logo=discord&logoColor=white)](https://discord.gg/m63drEUJ4v)
+
 A dedicated server for [Cry of Fear](https://store.steampowered.com/app/223710/) players on [ReCoF](https://github.com/caixax/ReCoF), so people can host co-op servers on Windows or a Linux VPS, with Metamod-R and AMX Mod X plugins.
 
 It is a fork of [ReHLDS](https://github.com/rehlds/ReHLDS), the reverse-engineered Half-Life dedicated server. Cry of Fear changed the GoldSrc engine, so Valve's stock server stops at `Couldn't find offset for is_donator!!!` and the game's own engine cannot run without a window; this fork carries Cry of Fear's server-side engine changes into ReHLDS:
