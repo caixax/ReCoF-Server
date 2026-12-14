@@ -18,6 +18,8 @@ Two fixes for setting a server up: the server writes `steam_appid.txt` before St
 > [!IMPORTANT]
 > Being tested. The server package starts on Windows and Linux and runs every co-op map with ReCoF's game DLL (which takes ReCoF players only), Metamod-R and AMX Mod X with its plugins. Games with players joining are still being tested.
 
+Downloads are on the [releases page](https://github.com/caixax/ReCoF-Server/releases), each with `SHA256SUMS` and its PGP signature `SHA256SUMS.asc` by the ReCoF release key ([how to check them](https://recof.dev/docs/verify/)). The setup guides are on [recof.dev](https://recof.dev/docs/server/): Windows, a Linux VPS, and [LinuxGSM](https://recof.dev/docs/server/linuxgsm/), where the Linux package's `linuxgsm-install.sh` puts the server into LinuxGSM's Half-Life server (`hldmserver`).
+
 ## Server package
 
 The package has the server, ReCoF's game DLL, Metamod-R and AMX Mod X for Cry of Fear, start scripts, a `server.cfg` and a setup guide ([package/common/README-SERVER.txt](package/common/README-SERVER.txt)); the owner adds the game files from their own copy of Cry of Fear and Steam's server files. The Linux package is built on Debian 11 by the [Package](.github/workflows/package.yml) workflow from the public sources of every part; the Windows one is assembled with `tools/make_package.py` from Windows builds. The parts:
