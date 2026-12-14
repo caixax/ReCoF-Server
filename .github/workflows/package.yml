@@ -142,4 +142,7 @@ jobs:
   linuxgsm:
     name: LinuxGSM install test
     needs: linux
+    permissions:
+      actions: read
+      contents: read
     uses: ./.github/workflows/linuxgsm-test.yml
