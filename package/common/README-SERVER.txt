@@ -36,10 +36,27 @@ The address to give players: type status in the server console. The public line 
 If the console says "Could not establish connection to Steam servers", look at the "Server IP address" line above it: on a machine with more than one network adapter (WSL, Hyper-V, a VPN) the server can pick one with no internet. Set IP in the start script to the machine's own address (Windows: ipconfig, the adapter with a default gateway; Linux: ip addr).
 
 
+On LinuxGSM
+-----------
+
+ReCoF Server also runs under LinuxGSM (https://linuxgsm.com), as its Half-Life server (hldmserver), the way OpenAG and other GoldSrc mods run on it. As your LinuxGSM user:
+
+   ./linuxgsm.sh hldmserver
+   ./hldmserver install
+   then copy the whole cryoffear folder of your game into serverfiles/, next to hlds_run
+   tar xzf ReCoF-Server-<version>-linux.tar.gz
+   ReCoF-Server-<version>-linux/linuxgsm-install.sh
+   then edit serverfiles/cryoffear/server.cfg
+   ./hldmserver start
+
+LinuxGSM's install brings Steam's server files and checks the 32-bit libraries, so steps 1c and 1d above are not needed. linuxgsm-install.sh copies this package into serverfiles/ and adds a block to lgsm/config-lgsm/hldmserver/hldmserver.cfg that points the server at cryoffear: the co-op campaign for 4 players, cryoffear/server.cfg, Metamod-R and -insecure. Set ip and port above that block. For another map or number of players, copy its defaultmap or maxplayers line and its startparameters line below the block and change them there. For another folder or instance name: linuxgsm-install.sh <LinuxGSM folder> <instance>.
+
+./hldmserver update and ./hldmserver validate put Valve's Half-Life engine back, which cannot run Cry of Fear ("Couldn't find offset for is_donator!!!"): run linuxgsm-install.sh again after either. It keeps your server.cfg, mapcycle.txt and plugin settings. Do not use LinuxGSM's mods-install for Metamod or AMX Mod X: this package has their Cry of Fear builds.
+
 3. Players
 ----------
 
-Players need ReCoF (0.2.3 or later): the server turns away the original game unless server.cfg sets rc_require_recof 0. To join, open the console in the game and type: connect <server address>:27015, or use Join a server in the ReCoF Launcher. The game's own server list (Join Server) does not find servers: it is the original game's, and its internet list no longer works with today's Steam.
+Players need ReCoF (0.2.5 or later): the server turns away the original game unless server.cfg sets rc_require_recof 0. To join, open the console in the game and type: connect <server address>:27015, or use Join a server in the ReCoF Launcher. The game's own server list (Join Server) does not find servers: it is the original game's, and its internet list no longer works with today's Steam.
 
 
 4. Plugins

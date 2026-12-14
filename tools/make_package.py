@@ -109,7 +109,7 @@ def main():
     line_endings(out, a.platform)
 
     if a.platform == "linux":
-        for f in ("hlds_linux", "start_server.sh"):
+        for f in ("hlds_linux", "start_server.sh", "linuxgsm-install.sh"):
             p = os.path.join(out, f)
             os.chmod(p, os.stat(p).st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
         archive = out + ".tar.gz"
