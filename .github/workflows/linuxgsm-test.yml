@@ -50,16 +50,18 @@ jobs:
           ls serverfiles
 
       - name: Stand-in game folder
+        # Half-Life's own folder (its wads, delta.lst, maps) under Cry of Fear's name, its liblist.gam, and the files
+        # linuxgsm-install.sh checks for; a Half-Life map stands in for the co-op campaign's first
         run: |
           s=~/lgsm/serverfiles
           g=$s/cryoffear
-          mkdir -p $g/maps $g/police/models/weapons/p345
-          cp $s/valve/maps/crossfire.bsp $g/maps/cof_campaign_01.bsp
+          mkdir -p $g
+          cp -r $s/valve/. $g/
+          rm -rf $g/dlls $g/cl_dlls
+          mkdir -p $g/police/models/weapons/p345
+          cp $g/maps/crossfire.bsp $g/maps/cof_campaign_01.bsp
           touch $g/police/models/weapons/p345/p_p345.mdl
-          cp $s/valve/halflife.wad $g/gfx.wad
-          # the engine needs these two before it loads the game DLL; the real game folder has its own
-          cp $s/valve/decals.wad $g/decals.wad
-          if [ -f $s/valve/fonts.wad ]; then cp $s/valve/fonts.wad $g/fonts.wad; fi
+          cp $g/halflife.wad $g/gfx.wad
           printf 'game "Cry of Fear"\ntype "singleplayer_only"\ngamedll "cl_dlls/hl.dll"\ncldll "1"\n' > $g/liblist.gam
 
       - name: linuxgsm-install.sh
